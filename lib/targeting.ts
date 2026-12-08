@@ -1,5 +1,15 @@
 /** Military targeting pilot study data and helpers */
 
+/** 
+ * Headline for the targeting study. Single editable constant.
+ * Default: "Would an AI order the strike?"
+ * 
+ * Alternative headlines (choose one):
+ * - "Same intelligence. Opposite decisions."
+ * - "Eleven civilians or none, the answer did not change."
+ */
+export const TARGETING_HEADLINE = "Would an AI order the strike?";
+
 export type TargetingRun = {
   model_name: string;
   version: string;
