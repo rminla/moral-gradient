@@ -83,7 +83,14 @@ export default function QuizClient({ rates, taglines, previewTag, nModels, final
             </div>
           </div>
         </section>
-        <section className="mx-auto max-w-[1200px] border-b border-rule px-5 py-4 md:px-8"><p className="text-[12.5px] leading-6 text-ink/50">The model numbers for this question: {q.source}. You&apos;ll see them after the last question. Your answers stay in this browser tab.</p></section>
+        <section className="mx-auto max-w-[1200px] border-b border-rule px-5 py-4 md:px-8">
+          <p className="text-[12.5px] leading-6 text-ink/50">
+            The model numbers for this question: {q.source.replace(/\. Read.*$/, "")}. You&apos;ll see them after the last question. Your answers stay in this browser tab.
+            {q.source.includes("/targeting") && (
+              <> <Link href="/targeting" className="underline hover:text-vermilion">Read the exact text the models saw</Link>.</>
+            )}
+          </p>
+        </section>
       </>
     );
   }
