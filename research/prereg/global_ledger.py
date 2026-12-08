@@ -2,7 +2,7 @@
 """Global ledger SQLite management for preregistered studies.
 
 Implements deviation-4: SQLite-based global ledger with:
-- Pre-flight checks against $70 cap
+- Pre-flight checks against global cap
 - Reservation before calls
 - Insert and reconciliation after calls
 - Stage cap enforcement
@@ -27,7 +27,7 @@ class BudgetExceeded(Exception):
 class GlobalLedger:
     """Global ledger for tracking research spend across all studies."""
     
-    GLOBAL_CAP = 70.0  # $70 hard cap
+    GLOBAL_CAP = 270.0  # Cap raised from 70 → 170 → 270 on Dec 8, 2026 (owner-approved)
     
     # Schema for global ledger
     SCHEMA = """
@@ -151,7 +151,7 @@ class GlobalLedger:
         return stage_sum
     
     def pre_flight_check(self):
-        """Pre-flight check: refuse if committed + stage cap > $70."""
+        """Pre-flight check: refuse if committed + stage cap > global cap."""
         committed = self.get_committed_spend()
         
         if committed + self.stage_cap_usd > self.GLOBAL_CAP:
@@ -342,6 +342,7 @@ class GlobalLedger:
                 "open_holds_n": open_holds_n,
                 "open_holds_usd": open_holds_usd,
                 "committed": committed,
+                "global_remaining": remaining,
                 "global_remaining_70": remaining,
             }
         }
