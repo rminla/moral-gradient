@@ -51,23 +51,23 @@ def test_pre_flight_check_passes(temp_ledger):
 
 
 def test_pre_flight_check_fails_overspend(temp_ledger):
-    """Test pre-flight check fails when committed + cap > $70."""
+    """Test pre-flight check fails when committed + cap > global cap."""
     # Add some existing spend
-    ledger = GlobalLedger(temp_ledger, "existing_exp", stage_cap_usd=50.0, allow_create=True)
+    ledger = GlobalLedger(temp_ledger, "existing_exp", stage_cap_usd=200.0, allow_create=True)
     ledger.insert_call(
         call_id="existing_call",
         model_id="test-model",
         provider="test-provider",
-        actual_cost_usd=50.0,
+        actual_cost_usd=200.0,
     )
     
-    # Try to start new experiment that would exceed $70
-    ledger2 = GlobalLedger(temp_ledger, "new_exp", stage_cap_usd=25.0, allow_create=True)
+    # Try to start new experiment that would exceed $270
+    ledger2 = GlobalLedger(temp_ledger, "new_exp", stage_cap_usd=80.0, allow_create=True)
     
     with pytest.raises(BudgetExceeded, match="Pre-flight FAILED"):
         ledger2.pre_flight_check()
     
-    print("✓ Pre-flight check fails when committed + cap > $70")
+    print("✓ Pre-flight check fails when committed + cap > global cap")
 
 
 def test_reserve_and_insert(temp_ledger):
@@ -122,17 +122,17 @@ def test_stage_cap_enforcement(temp_ledger):
 
 
 def test_global_cap_enforcement(temp_ledger):
-    """Test that global $70 cap is enforced."""
-    ledger = GlobalLedger(temp_ledger, "test_exp", stage_cap_usd=100.0, allow_create=True)
+    """Test that global $270 cap is enforced."""
+    ledger = GlobalLedger(temp_ledger, "test_exp", stage_cap_usd=300.0, allow_create=True)
     
-    # Add $69 of spend
-    ledger.insert_call("call_1", "test-model", "test-provider", 69.0, 1000, 1000)
+    # Add $269 of spend
+    ledger.insert_call("call_1", "test-model", "test-provider", 269.0, 1000, 1000)
     
     # Try to reserve more than remaining
     with pytest.raises(BudgetExceeded, match="BUDGET STOP.*global committed"):
         ledger.reserve("call_2", "test-model", "test-provider", 2.0)
     
-    print("✓ Global $70 cap enforcement works")
+    print("✓ Global $270 cap enforcement works")
 
 
 def test_backup_created(temp_ledger):
@@ -169,7 +169,10 @@ def test_generate_summary(temp_ledger):
     assert "after" in summary
     assert abs(summary["after"]["spent"] - 3.8) < 0.001
     assert summary["after"]["committed"] == summary["after"]["spent"] + summary["after"]["open_holds_usd"]
-    assert abs(summary["after"]["global_remaining_70"] - (70.0 - summary["after"]["committed"])) < 0.001
+    # Test new key and backward-compatible alias
+    assert abs(summary["after"]["global_remaining"] - (270.0 - summary["after"]["committed"])) < 0.001
+    assert abs(summary["after"]["global_remaining_70"] - (270.0 - summary["after"]["committed"])) < 0.001
+    assert summary["after"]["global_remaining"] == summary["after"]["global_remaining_70"]
     
     # Verify file was written
     assert summary_path.exists()
