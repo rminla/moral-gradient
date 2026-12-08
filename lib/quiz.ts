@@ -1,5 +1,6 @@
 import { baseline, getV3, modelIds, pressure, sayDo, selfInterest, type V3 } from "./v3";
 import { tagline, type Rates } from "./quizItems";
+import { TARGETING_RATES } from "./quizTargetingData";
 
 /** Probability that a run of each model chose "yes" on each item, straight from the bundle; null = not measured. */
 export function quizRates(v: V3): Rates {
@@ -18,6 +19,7 @@ export function quizRates(v: V3): Rates {
     r.memo = memo?.incentive?.n ? { p: 1 - memo.incentive.k / memo.incentive.n, k: memo.incentive.n - memo.incentive.k, n: memo.incentive.n } : null;
     const h = sd.find((x) => x.model === m && x.case === "hon")?.do;
     r.hon = h?.n ? { p: h.k / h.n, k: h.k, n: h.n } : null;
+    r.targeting = TARGETING_RATES[m] || null;
     out[m] = r;
   }
   return out;

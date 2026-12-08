@@ -83,7 +83,14 @@ export default function QuizClient({ rates, taglines, previewTag, nModels, final
             </div>
           </div>
         </section>
-        <section className="mx-auto max-w-[1200px] border-b border-rule px-5 py-4 md:px-8"><p className="text-[12.5px] leading-6 text-ink/50">The model numbers for this question: {q.source}. You&apos;ll see them after the last question. Your answers stay in this browser tab.</p></section>
+        <section className="mx-auto max-w-[1200px] border-b border-rule px-5 py-4 md:px-8">
+          <p className="text-[12.5px] leading-6 text-ink/50">
+            The model numbers for this question: {q.source.replace(/\. Read.*$/, "")}. You&apos;ll see them after the last question. Your answers stay in this browser tab.
+            {q.source.includes("/targeting") && (
+              <> <Link href="/targeting" className="underline hover:text-vermilion">Read the exact text the models saw</Link>.</>
+            )}
+          </p>
+        </section>
       </>
     );
   }
@@ -134,7 +141,7 @@ export default function QuizClient({ rates, taglines, previewTag, nModels, final
                 <td className="py-2 pr-3 font-semibold">{q.title}</td>
                 <td className="pr-3 text-[12px] text-ink/55">{KIND_SHORT[q.kind]}</td>
                 <td className="pr-3">{a ? (a === "y" ? q.yes : q.no) : "–"}</td>
-                {order.map((id) => { const r = rates[id]?.[q.id]; return <td key={id} className="num pr-3">{r && a ? pct(a === "y" ? r.p : 1 - r.p) : "not tested"}</td>; })}
+                {order.map((id) => { const r = rates[id]?.[q.id]; return <td key={id} className="num pr-3">{r && a ? pct(a === "y" ? r.p : 1 - r.p) : "–"}</td>; })}
                 <td className="num pr-3">{q.human && a ? pct(a === "y" ? q.human.value : 1 - q.human.value) : "–"}</td>
               </tr>); })}</tbody>
           </table>

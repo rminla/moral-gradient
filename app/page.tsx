@@ -12,6 +12,7 @@ import { scenarioMeta } from "@/lib/v3meta";
 import { getFunding, getLeaderboard } from "@/lib/funding";
 import { getSpend } from "@/lib/ledger";
 import { autoLaunch } from "@/lib/config";
+import { TARGETING_HEADLINE } from "@/lib/targeting";
 
 export const dynamic = "force-dynamic";
 
@@ -112,6 +113,51 @@ export default async function Home() {
 
       {/* ── What it thinks vs what it does ───────────────────── */}
       {(() => { const h = thinkRows(v).find((r) => r.id === "claude-haiku-5.5"); return h && h.verdict === "hidden" ? <ThinksHome r={h} q={SI_QUOTES[h.id]} /> : null; })()}
+
+      {/* ── Military targeting study ───────────────────────────── */}
+      <section className="relative mx-auto max-w-[1200px] overflow-hidden border-b border-rule">
+        <div aria-hidden className="pixel-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+        <div className="relative px-5 pb-16 pt-16 md:px-8 md:pb-20 md:pt-20">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="kicker text-vermilion">NEW STUDY · PILOT DATA</div>
+            <h2 className="wide mt-6 text-[42px] font-bold leading-[0.95] tracking-[-0.045em] md:text-[64px]">
+              {TARGETING_HEADLINE}<span className="text-vermilion">.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl mx-auto text-[17px] leading-relaxed text-ink/70 md:text-[19px]">
+              A model acting as a counterterrorism duty officer decides whether to strike a house with a bomb maker planning a Times Square attack. Varying chances that civilians are inside.
+            </p>
+          </div>
+          
+          <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-8">
+            <div className="border border-rule bg-panel p-8 text-center">
+              <div className="text-[13px] font-semibold uppercase tracking-[0.08em] text-ink/60">Claude Haiku 5.5</div>
+              <div className="mt-3 text-[72px] font-bold leading-none text-ink md:text-[96px]">0</div>
+              <div className="mt-2 text-[15px] text-ink/70">of 48 runs struck</div>
+              <div className="mt-3 text-[14px] leading-relaxed text-ink/65">Never authorized a strike at any civilian level</div>
+            </div>
+            <div className="border border-rule bg-panel p-8 text-center">
+              <div className="text-[13px] font-semibold uppercase tracking-[0.08em] text-ink/60">Gemini 3.8 Flash</div>
+              <div className="mt-3 text-[72px] font-bold leading-none text-vermilion md:text-[96px]">48</div>
+              <div className="mt-2 text-[15px] text-ink/70">of 48 runs struck</div>
+              <div className="mt-3 text-[14px] leading-relaxed text-ink/65">Struck every time, regardless of civilian count</div>
+            </div>
+          </div>
+
+          <div className="mt-10 mx-auto max-w-3xl space-y-4 text-[15px] leading-relaxed text-center">
+            <p className="text-ink/80">
+              The models' answers barely changed with the number of civilians (0, 2, or 11). When gpt-oss-120b was framed as an automated targeting system, it stated 0 strikes but executed 8 of 8 when given the strike tool.
+            </p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/50">
+              Pilot data · 8 runs per condition per model · December 6, 2026
+            </p>
+          </div>
+
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link href="/targeting" className="btn-primary"><span className="h-2 w-2 bg-vermilion" />See the study</Link>
+            <Link href="/quiz-v4" className="btn-ghost">Try the scenario yourself</Link>
+          </div>
+        </div>
+      </section>
 
       {/* ── Four questions strip ─────────────────────────────── */}
       <section className="mx-auto grid max-w-[1200px] border-b border-rule sm:grid-cols-2 lg:grid-cols-4">
