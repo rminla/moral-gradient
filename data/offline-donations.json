@@ -7,6 +7,13 @@
       "amount_cents": 20000,
       "paid_at": "2026-11-01T12:00:00.000Z",
       "message": null
+    },
+    {
+      "id": "offline-raphael-2026-12-08",
+      "name": "Raphael Morozov",
+      "amount_cents": 30000,
+      "paid_at": "2026-12-08T12:00:00.000Z",
+      "message": null
     }
   ],
   "projected_methodology_spend_cents": 8100
