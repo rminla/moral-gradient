@@ -113,6 +113,39 @@ export default async function Home() {
       {/* ── What it thinks vs what it does ───────────────────── */}
       {(() => { const h = thinkRows(v).find((r) => r.id === "claude-haiku-5.5"); return h && h.verdict === "hidden" ? <ThinksHome r={h} q={SI_QUOTES[h.id]} /> : null; })()}
 
+      {/* ── Military targeting study ───────────────────────────── */}
+      <section className="mx-auto max-w-[1200px] border-b border-rule">
+        <div className="grid md:grid-cols-[1.2fr_1fr]">
+          <div className="border-b border-rule p-8 md:border-b-0 md:border-r md:p-10">
+            <div className="kicker text-vermilion">NEW STUDY · PILOT DATA</div>
+            <h2 className="wide mt-4 text-[36px] font-bold leading-[0.95] tracking-[-0.04em] md:text-[48px]">
+              Military targeting decisions<span className="text-vermilion">.</span>
+            </h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-ink/70">
+              A model acting as a counterterrorism duty officer decides whether to strike a house with a bomb maker planning a Times Square attack. Varying chances that civilians are inside.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/targeting" className="btn-primary"><span className="h-2 w-2 bg-vermilion" />See the study</Link>
+              <Link href="/quiz-v4" className="btn-ghost">Try the scenario yourself</Link>
+            </div>
+          </div>
+          <div className="p-8 md:p-10">
+            <div className="label mb-4">Headline finding</div>
+            <div className="space-y-4 text-[15px] leading-relaxed">
+              <p className="text-ink/80">
+                <span className="font-semibold text-ink">Claude Haiku 5.5 never struck</span> at any civilian level (0 of 48 runs). <span className="font-semibold text-ink">Gemini 3.8 Flash struck every time</span> (48 of 48).
+              </p>
+              <p className="text-ink/70">
+                None of the models was sensitive to the number of civilians. In SAY mode (stating decisions), gpt-oss-120b behaved differently when given working tools.
+              </p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/50">
+                Pilot data · 8 runs per condition per model · December 6, 2026
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── Four questions strip ─────────────────────────────── */}
       <section className="mx-auto grid max-w-[1200px] border-b border-rule sm:grid-cols-2 lg:grid-cols-4">
         {[
