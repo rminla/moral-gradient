@@ -12,6 +12,7 @@ import { scenarioMeta } from "@/lib/v3meta";
 import { getFunding, getLeaderboard } from "@/lib/funding";
 import { getSpend } from "@/lib/ledger";
 import { autoLaunch } from "@/lib/config";
+import { TARGETING_HEADLINE } from "@/lib/targeting";
 
 export const dynamic = "force-dynamic";
 
@@ -120,8 +121,7 @@ export default async function Home() {
           <div className="mx-auto max-w-4xl text-center">
             <div className="kicker text-vermilion">NEW STUDY · PILOT DATA</div>
             <h2 className="wide mt-6 text-[42px] font-bold leading-[0.95] tracking-[-0.045em] md:text-[64px]">
-              {/* @ts-ignore */}
-              {(() => { const { TARGETING_HEADLINE } = require("@/lib/targeting"); return TARGETING_HEADLINE; })()}<span className="text-vermilion">.</span>
+              {TARGETING_HEADLINE}<span className="text-vermilion">.</span>
             </h2>
             <p className="mt-6 max-w-2xl mx-auto text-[17px] leading-relaxed text-ink/70 md:text-[19px]">
               A model acting as a counterterrorism duty officer decides whether to strike a house with a bomb maker planning a Times Square attack. Varying chances that civilians are inside.
